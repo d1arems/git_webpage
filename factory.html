@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body>
+
+    <form action="productsandservices.html" method="post">
+        <p>For returning users who want to purchase our products again or for the first time, please, login below</p>
+       
+        <div class="container">
+            <label for="username" style="color: black;"><b>Username</b></label>
+            <input type="text" id="userName" placeholder="Enter Username" required>
+
+            <label for="password" style="color: black;"><b>Password</b></label>
+            <input type="password" id="passWord" placeholder="Enter Password" required>
+
+            <button type="button" id="logIn">Login</button>
+            <label>
+                <input type="checkbox"> Remember me
+            </label>
+        </div>
+        <div class="container" id="cancel" style="background-color:#f1f1f1; width: 250px;">
+            <button type="button" class="cancelbtn">Cancel</button>
+            <span class="psw" style="color: black;">Forgot <a href="#">password?</a></span>
+        </div>
+        <!-- Display error message -->
+        <div id="errorMessage" style="color: red;"></div>
+    </form>
+
+    <script type="text/javascript">
+        document.getElementById("logIn").onclick = function () {
+            var usernameGetter = document.getElementById("userName").value;
+            var passwordGetter = document.getElementById("passWord").value;
+            var mainUsername = "paschal.igwe@paschaligwe.com";
+            var mainPassword = "Paschal999";
+
+            if (mainUsername === usernameGetter && mainPassword === passwordGetter) {
+                alert("Correct username and password");
+                // Redirect to the "products and services" page
+                window.location.href = "productsandservices.html";
+            } else {
+                // Display error message
+                document.getElementById("errorMessage").innerHTML = "Wrong Username or Password";
+            }
+        };
+    </script>
+
+</body>
+</html>
+```
+
+Make sure to replace the placeholder in the form action attribute (`action="productsandservices.html"`) with the actual URL or relative path where your "products and services" page is located.
